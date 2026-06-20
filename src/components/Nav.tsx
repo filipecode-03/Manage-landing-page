@@ -1,22 +1,9 @@
 import { useState } from "react";
 import logo from "../assets/images/logo.svg";
 import { Menu, X } from "lucide-react";
-import {
-  useFloating,
-  offset,
-  flip,
-  shift,
-  autoUpdate,
-} from "@floating-ui/react";
 
 function Nav() {
   const [open, setOpen] = useState(false);
-
-  const { x, y, refs, strategy } = useFloating({
-    placement: "bottom-end",
-    middleware: [offset(16), flip(), shift({ padding: 16 })],
-    whileElementsMounted: autoUpdate,
-  });
 
   const Icon = open ? X : Menu;
 
@@ -71,11 +58,11 @@ function Nav() {
         
         {/* Mobile */}
         <div className="lg:hidden">
-          <Icon ref={refs.setReference} onClick={() => setOpen((prev) => !prev)} className="cursor-pointer"/>
+          <Icon onClick={() => setOpen((prev) => !prev)} className="cursor-pointer"/>
           {open && (
             <>
               <div className="fixed inset-0 z-10 bg-linear-to-b from-transparent to-black/70" onClick={() => setOpen(false)}/>
-              <div ref={refs.setFloating}
+              <div
                 style={{
                     position: "fixed",
                     top: "90px",
